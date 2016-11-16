@@ -12,7 +12,7 @@ Table of Contents
 
 # Introduction
 
-Smartmet plugin admin provides status and administration services. It can provide the cluster information regarding the frontend and backend servers. Admin plugin can give the information about the services that are run in a particular backend server and also the names of the backend servers which have a particular service etc.
+Smartmet plugin admin provides status and administration services. It can provide the cluster information regarding the frontend and backend servers. Admin plugin can give the information about the services that can be provided by  a particular backend server and also the names of the backend servers which provide a particular service etc.
 
 Since the front ends delegate the requests to a random background
 machine, the plugin is usually called for a dedicated machine as given
