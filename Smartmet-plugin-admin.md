@@ -12,17 +12,17 @@ Table of Contents
 
 # Introduction
 
-Smartmet plugin admin provides status and administration services.
+Smartmet plugin admin provides status and administration services. It can provide the cluster information regarding the frontend and backend servers. Admin plugin can give the information about the services that are run in a particular backend server and also the names of the backend servers which have a particular service etc.
 
 Since the front ends delegate the requests to a random background
 machine, the plugin is usually called for a dedicated machine as given
-in the examples below. In the examples server1 and server2 are servers for which
-the information is sought. The admin plugin queries described in this
-section should not be directly accessed by users.
+in the examples below. In the examples Server1 and Server2 are the
+servers for which the information is sought. The admin plugin queries
+described in this section should not be directly accessed by users.
 
 <pre><code>
-http://data.fmi.fi/server/admin?what=<task>
-http://data.fmi.fi/server/admin?what=<task>
+http://data.fmi.fi/Server1/admin?what=<task>
+http://data.fmi.fi/Server2/admin?what=<task>
 </code></pre>
 
 # Admin plugin: Services
@@ -62,15 +62,15 @@ This server is a FRONTEND
 
 * The request to get the backend status information for backend server  BServer
 <pre><code>
- http://data.fmi.fi/Server1/admin?what=clusterinfo
+ http://data.fmi.fi/BServer/admin?what=clusterinfo
 </code></pre>
 
 The result of this request consists of the server information and the services currently provided by this backend server
 <pre><code>
 <b>Broadcast Cluster Information </b>
-This server is a BServer
-* Host: Server1
-* Comment: Smartmet server backend
+This server is a BACKEND
+* Host: BServer
+* Comment: BServer is a Smartmet server backend
 * HTTP interface: Host IP:port
 * Throttle Limit: 0
 * Broadcast Interface: Broadcast IP address
@@ -97,23 +97,24 @@ This server is a BServer
     /wms
 </code></pre>
 
-Note that the first request for cluster status is not handled by the admin plugin, since the admin plugins are installed only in backend machines. The request is handled by the frontend plugin.
+Note that the first request for cluster status is not handled by the admin plugin, since the admin plugins are installed only in backend machines. The first request is handled by the frontend plugin.
 
 ## Backends
-The frontends know what services the backends provide. One can request for either the full list of backends or just those that provide the given service. The output includes the names of the backends plus the IP address including the port. The output format can be selected.
+In the Smartmet server environment,  the frontends know what services the backends provide. One can request for either the full list of backends or just those that provide a  given service. The output includes the names of the backends plus the IP address including the port. The output format can be selected.
 
 The following are some example requests:
-*The request to get the information regarding all backend servers 
+
+* The request to get the information regarding all backend servers 
 <pre><code>
  http://data.fmi.fi/admin?what=backends&format=debug
 </code></pre>
 
 The result of this request can be in the following format:
 
-| Backend | IP address | Port |
+| Backend Server name | IP address | Port |
 |-------|------------|-----|
 
-*The backends with autocomplete service
+* The backends with autocomplete service
 
 <pre><code>
  http://data.fmi.fi/admin?what=backends&service=autocomplete&format=debug
@@ -121,16 +122,16 @@ The result of this request can be in the following format:
 
 The result of this request can be in the following format:
 
-| Backend | IP address | Port |
+| Backend Server name | IP address | Port |
 |-------|------------|-----|
 
 
 ##QEngine
 
-QEngine maintains the querydata in memory. Admin-queries can be used to obtain information about the currently loaded querydata. For backends the current list of loaded files in server m1 can be obtained as follows:
+QEngine maintains the QueryData in memory. The admin-queries can be used to obtain the information about the currently loaded QueryData. For backends the current list of loaded files in server Server1 can be obtained as follows:
 
 <pre><code>
- server_name: http://brainstormgw.fmi.fi/server_name/admin?what=qengine 
+ server_name: http://brainstormgw.fmi.fi/Server1/admin?what=qengine 
 </code></pre>
 
 Projection output defaults to newbase form. If WKT form is needed, supply additional &projformat=wkt.
@@ -152,9 +153,8 @@ The result obtained may be as given below:
 
 |Producer| Path | OriginTime |
 |--------|------|-----------|
-
-|ecmwf_world_level | /smartmet/data/ecmwf/world/level/querydata/201611160819_ecmwf_maailma_pinta.sqd |2016-11-16 00:00:00|
-|ecmwf_europe_level |/smartmet/data/ecmwf/europe/level_xh/querydata/201611160726_ecmwf_eurooppa_pinta.sqd|2016-11-16 00:00:00|
+|ecmwf_world_level| /smartmet/data/ecmwf/world/level/querydata/201611160819_ecmwf_world_level.sqd |2016-11-16 00:00:00|
+|ecmwf_europe_level |/smartmet/data/ecmwf/europe/level_xh/querydata/201611160726_ecmwf_europe_level.sqd|2016-11-16 00:00:00|
 
 The above query shows producers which provide both Pressure and Icing - parameters, sorted in descending order by file origin time.
 
@@ -164,10 +164,10 @@ Newbase id numbers are also supported, the search above is identical to:
 http://data.fmi.fi/admin?what=qengine&type=id&param=480,1
 </code></pre>
 
-Keep in mind though that the actual frontend given by data.fmi.fi is unpredictable. This is not an issue as long as all frontends serve the same backends.
+Keep in mind  that the actual frontend given by data.fmi.fi is unpredictable. This is not an issue as long as all frontends serve the same backends.
 
 ##Service access information
-Smartmet  server optionally logs statistics for successfully handled requests. Access to this functionality is available through the query and one has to specify the name of the server:
+Smartmet  server optionally logs statistics for successfully handled requests. Access to this functionality is available through the query in which one has to specify the name of the server:
 
 <pre><code>
  Server1:  http://brainstormgw.fmi.fi/Server1/admin?what=services
@@ -189,6 +189,11 @@ A sample request for Server1 is given below
 <pre><code>
  Server1:  http://data.fmi.fi/Server1/admin?what=geonames
 </code></pre>
+
+The result of this query can be as follows
+|StartTime| Uptime | LastReload | CacheMaxSize | NameSearchRate | NameSearches | CoordinateSearchRate |	CoordinateSearches | GeoidSearchRate | GeoidSearches |	KeywordSearchRate | KeywordSearches | AutocompleteSearchRate |	AutocompleteSearches |
+|-----|------|------|------|-----|-----|-----|------|------|------|-------|----|---|-----|
+|2016-Nov-15  16:15:26	23:39:22 |	2016-Nov-16 10:56:38 |	10000000 |	18.1449/sec, 1088.69/min |	1545254	| 39.2175/sec, 2353.05/min |	3339838|	39.8747/sec, 2392.48/min |	3395809	0.295824/sec, 17.7495/min|	25193 |	1.36237/sec,| 81.7421/min|	116022|
 
 ##GeoEngine reload
 GeoEngine can reload the geonames database in a separate thread, and quickly swap all the information into use, replacing all the previously downloaded data. The swap will be delayed by active read requests until the write operation gains a lock on the necessary data structures.
