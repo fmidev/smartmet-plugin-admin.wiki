@@ -190,10 +190,11 @@ A sample request for Server1 is given below
  Server1:  http://data.fmi.fi/Server1/admin?what=geonames
 </code></pre>
 
-The result of this query can be as follows
+The result of this query can be as follows:
+
 |StartTime| Uptime | LastReload | CacheMaxSize | NameSearchRate | NameSearches | CoordinateSearchRate |	CoordinateSearches | GeoidSearchRate | GeoidSearches |	KeywordSearchRate | KeywordSearches | AutocompleteSearchRate |	AutocompleteSearches |
 |-----|------|------|------|-----|-----|-----|------|------|------|-------|----|---|-----|
-|2016-Nov-15  16:15:26	23:39:22 |	2016-Nov-16 10:56:38 |	10000000 |	18.1449/sec, 1088.69/min |	1545254	| 39.2175/sec, 2353.05/min |	3339838|	39.8747/sec, 2392.48/min |	3395809	0.295824/sec, 17.7495/min|	25193 |	1.36237/sec,| 81.7421/min|	116022|
+|2016-Nov-15  16:15:26	|23:39:22 |	2016-Nov-16 10:56:38 |	10000000 |	18.1449/sec, 1088.69/min |	1545254	| 39.2175/sec, 2353.05/min |	3339838|	39.8747/sec, 2392.48/min |	3395809|	0.295824/sec, 17.7495/min|	25193 |	1.36237/sec,| 81.7421/min|	116022|
 
 ##GeoEngine reload
 GeoEngine can reload the geonames database in a separate thread, and quickly swap all the information into use, replacing all the previously downloaded data. The swap will be delayed by active read requests until the write operation gains a lock on the necessary data structures.
