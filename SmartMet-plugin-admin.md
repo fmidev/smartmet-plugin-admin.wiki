@@ -12,7 +12,7 @@ Table of Contents
 
 # Introduction
 
-Smartmet plugin admin provides status and administration services. It can provide the cluster information regarding the frontend and backend servers. Admin plugin can give the information about the services that can be provided by  a particular backend server and also the names of the backend servers which provide a particular service etc.
+SmartMet plugin admin provides status and administration services. It can provide the cluster information regarding the frontend and backend servers. Admin plugin can give the information about the services that can be provided by  a particular backend server and also the names of the backend servers which provide a particular service etc.
 
 Since the front ends delegate the requests to a random background
 machine, the plugin is usually called for a dedicated machine as given
@@ -51,7 +51,7 @@ The result of this request consists of the server information and the services k
 <b>Broadcast Cluster Information </b>
 This server is a FRONTEND 
 * Host: FServer
-* Comment: Smartmet server in FServer
+* Comment: SmartMet server in FServer
 * HTTP interface: Host IP:port
 * Throttle Limit: 0
 * Broadcast Interface: Broadcast IP address
@@ -70,7 +70,7 @@ The result of this request consists of the server information and the services c
 <b>Broadcast Cluster Information </b>
 This server is a BACKEND
 * Host: BServer
-* Comment: BServer is a Smartmet server backend
+* Comment: BServer is a SmartMet server backend
 * HTTP interface: Host IP:port
 * Throttle Limit: 0
 * Broadcast Interface: Broadcast IP address
@@ -100,7 +100,7 @@ This server is a BACKEND
 Note that the first request for cluster status is not handled by the admin plugin, since the admin plugins are installed only in backend machines. The first request is handled by the frontend plugin.
 
 ## Backends
-In the Smartmet server environment,  the frontends know what services the backends provide. One can request for either the full list of backends or just those that provide a  given service. The output includes the names of the backends plus the IP address including the port. The output format can be selected.
+In the SmartMet server environment,  the frontends know what services the backends provide. One can request for either the full list of backends or just those that provide a  given service. The output includes the names of the backends plus the IP address including the port. The output format can be selected.
 
 The following are some example requests:
 
@@ -167,7 +167,7 @@ http://data.fmi.fi/admin?what=qengine&type=id&param=480,1
 Keep in mind  that the actual frontend given by data.fmi.fi is unpredictable. This is not an issue as long as all frontends serve the same backends.
 
 ##Service access information
-Smartmet  server optionally logs statistics for successfully handled requests. Access to this functionality is available through the query in which one has to specify the name of the server:
+SmartMet  server optionally logs statistics for successfully handled requests. Access to this functionality is available through the query in which one has to specify the name of the server:
 
 <pre><code>
  Server1:  http://brainstormgw.fmi.fi/Server1/admin?what=services
