@@ -99,6 +99,38 @@ This server is a BACKEND
 
 Note that the first request for cluster status is not handled by the admin plugin, since the admin plugins are installed only in backend machines. The first request is handled by the frontend plugin.
 
+## Service information
+The service status information can be requested the backends.
+
+* The request to get the backend status information for backend server  BServer
+<pre><code>
+ http://data.fmi.fi/BServer/admin?what=serviceinfo
+</code></pre>
+
+The result of this request consists of the services currently provided by this server
+<pre><code>
+<b>Services currently provided by this server
+    /
+    /admin
+    /autocomplete
+    /avi
+    /csection
+    /dali
+    /download
+    /favicon.ico
+    /flashplugin
+    /meta
+    /observe
+    /salami
+    /textgen
+    /timeseries
+    /trajectory
+    /wfs
+    /wfs/eng
+    /wfs/fin
+    /wms
+</code></pre>
+
 ## Backends
 In the SmartMet server environment,  the frontends know what services the backends provide. One can request for either the full list of backends or just those that provide a  given service. The output includes the names of the backends plus the IP address including the port. The output format can be selected.
 
